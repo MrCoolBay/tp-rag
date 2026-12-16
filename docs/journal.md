@@ -56,3 +56,29 @@ n'appartient pas à ce projet. Marge restante : ~0,5 Gio.
 
 Disque : volume `tp-rag_modeles` ≈ 3,0 Go (les trois GGUF du TP et le projecteur image de Qwen3.5,
 téléchargé par le premier essai) ; image llama.cpp 1,24 Go, image Qdrant 0,3 Go.
+
+## 16/12/2026 — Indexation (issue #2)
+
+Étapes 1 à 4 de `rag.py` codées selon les docstrings, testées une à une :
+
+- `decouper("livre.txt")` : **323 chunks** (le plus long fait 2 524 caractères) ;
+- `embedding_dense` sur 8 chunks : 8 vecteurs de 1 024 nombres, norme 1,0 après renormalisation, **14 s** ;
+- `vecteurs_bm25` : vecteur sparse d'environ 100 mots par chunk.
+
+`python rag.py indexer livre.txt` : **6 min 02 s** (mesuré avec `/usr/bin/time -p`, environ 35 s par paquet
+de 32 chunks ; le temps est presque entièrement celui du modèle d'embedding sur processeur).
+
+Vérification (API Qdrant, celle qu'affiche le dashboard `http://localhost:6333/dashboard`) :
+
+| Contrôle | Résultat |
+|---|---|
+| Statut de la collection `livre` | green |
+| Nombre de points | **323** = nombre de chunks |
+| Vecteur `dense` | 1 024 nombres, distance cosinus |
+| Vecteur `bm25` | sparse, modificateur IDF |
+| Point 0 / point 322 | en-tête / licence Project Gutenberg |
+
+Mémoire pendant l'indexation : embedding 792 Mio (contre 721 Mio au repos), le reste inchangé ; aucun arrêt.
+
+Limite notée : l'en-tête et la licence Project Gutenberg (en anglais) sont indexés avec le roman, comme le
+prévoit le sujet ; ils peuvent remonter dans les recherches.

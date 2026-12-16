@@ -67,7 +67,9 @@ def decouper(fichier: str) -> list[str]:
     L'ordre compte : la position d'un chunk dans la liste sera son numéro (0, 1, 2...),
     et c'est grâce à ce numéro qu'on retrouvera ses voisins à l'étape 6.
     """
-    raise NotImplementedError("Étape 1 à coder")
+    documents = SimpleDirectoryReader(input_files=[fichier]).load_data()
+    nodes = splitter.get_nodes_from_documents(documents)
+    return [node.get_content() for node in nodes]
 
 
 def embedding_dense(textes: list[str]) -> list[list[float]]:
@@ -88,7 +90,16 @@ def embedding_dense(textes: list[str]) -> list[list[float]]:
          moins de place et la recherche va plus vite. Avec le petit modèle, on garde ses 1024 nombres.
     Renvoyer la liste des vecteurs, dans le même ordre que les textes.
     """
-    raise NotImplementedError("Étape 2 à coder")
+    vecteurs = []
+    for debut in range(0, len(textes), 8):
+        paquet = textes[debut:debut + 8]
+        reponse = requests.post(EMBEDDING_URL, json={"input": paquet}, timeout=600)
+        reponse.raise_for_status()
+        for element in reponse.json()["data"]:
+            vecteur = element["embedding"][:DIMENSIONS]
+            longueur = math.sqrt(sum(x * x for x in vecteur))
+            vecteurs.append([x / longueur for x in vecteur])
+    return vecteurs
 
 
 def vecteurs_bm25(textes: list[str]) -> list[models.SparseVector]:
@@ -104,7 +115,8 @@ def vecteurs_bm25(textes: list[str]) -> list[models.SparseVector]:
       3. Renvoyer [models.SparseVector(indices=v.indices.tolist(), values=v.values.tolist()) ...]
          (.tolist() transforme les tableaux numpy en listes Python, ce que Qdrant attend).
     """
-    raise NotImplementedError("Étape 3 à coder")
+    vecteurs = list(bm25.embed(textes))
+    return [models.SparseVector(indices=v.indices.tolist(), values=v.values.tolist()) for v in vecteurs]
 
 
 def ranger(chunks: list[str]) -> None:
@@ -129,7 +141,22 @@ def ranger(chunks: list[str]) -> None:
       4. Afficher la progression (le livre fait plusieurs centaines de chunks).
     Vérifier ensuite dans l'interface : http://localhost:6333/dashboard
     """
-    raise NotImplementedError("Étape 4 à coder")
+    if client.collection_exists(COLLECTION):
+        client.delete_collection(COLLECTION)
+    client.create_collection(
+        collection_name=COLLECTION,
+        vectors_config={"dense": models.VectorParams(size=DIMENSIONS, distance=models.Distance.COSINE)},
+        sparse_vectors_config={"bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)},
+    )
+    for debut in range(0, len(chunks), 32):
+        paquet = chunks[debut:debut + 32]
+        denses = embedding_dense(paquet)
+        sparses = vecteurs_bm25(paquet)
+        client.upsert(collection_name=COLLECTION, points=[
+            models.PointStruct(id=debut + i, vector={"dense": dense, "bm25": sparse}, payload={"texte": chunk})
+            for i, (chunk, dense, sparse) in enumerate(zip(paquet, denses, sparses))
+        ])
+        print(f"{debut + len(paquet)}/{len(chunks)} chunks rangés", flush=True)
 
 
 # =============================================================================================
