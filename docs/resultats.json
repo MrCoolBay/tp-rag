@@ -1,0 +1,312 @@
+[
+  {
+    "type": "nombre",
+    "question": "Quelle somme Phileas Fogg parie-t-il au Reform-Club ?",
+    "attendu": "Vingt mille livres (20 000 £).",
+    "reponse": "Selon les passages fournis, Phileas Fogg parie **vingt mille livres** (500 000 F) contre les six collègues du Reform-Club (Stuart, Fallentin, Sullivan, Flanagan et Ralph).\n\nCet engagement est confirmé dans les paragraphes suivants :\n*   [2] : « Je parie vingt mille livres contre qui voudra que je ferai le tour de la terre en quatre-vingts jours ou moins... »\n*   [3] : « Je parie vingt mille livres contre qui voudra... »\n*   [4] : « Ce serait pour demain, lundi! dit-il. » (Contexte du pari gagné)\n*   [5] : « Phileas Fogg avait donc gagné les vingt mille livres. »\n*   [6] : « Le pari de vingt mille livres. »",
+    "sources": [
+      {
+        "citation": "[1]",
+        "chunk": 25,
+        "debut": "s'écria Andrew\r\nStuart, s'ils arrêtent les trains, pillent les fourgons, scalpent les\r\nvoyageurs!\r\n\r\n--Tout compris», répondit Phileas Fogg, qui, abattant son j"
+      },
+      {
+        "citation": "[2]",
+        "chunk": 26,
+        "debut": "--Soit!» dit Mr. Fogg. Puis, se tournant vers ses collègues:\r\n\r\n«J'ai vingt mille livres (500 000 F) déposées chez Baring frères. Je les\r\nrisquerai volontiers.."
+      },
+      {
+        "citation": "[3]",
+        "chunk": 309,
+        "debut": "À la cinquantième, rien encore!\r\n\r\nÀ la cinquante-cinquième, on entendit comme un tonnerre au-dehors, des\r\napplaudissements, des hurrahs, et même des imprécatio"
+      },
+      {
+        "citation": "[4]",
+        "chunk": 304,
+        "debut": "Il n'était que huit heures cinq.\r\n\r\n«Ce serait pour demain, lundi! dit-il.\r\n\r\n--Pour demain lundi? demanda Mr. Fogg en regardant la jeune femme.\r\n\r\n--Pour demai"
+      },
+      {
+        "citation": "[5]",
+        "chunk": 311,
+        "debut": "Comment se croyait-il au samedi soir, 21\r\ndécembre, quand il débarqua à Londres, alors qu'il n'était qu'au\r\nvendredi, 20 décembre, soixante dix neuf jours seule"
+      }
+    ],
+    "chunks_recherche": [
+      299,
+      296,
+      26,
+      305,
+      309,
+      35,
+      25,
+      298,
+      304,
+      17,
+      151,
+      32,
+      9,
+      33,
+      311,
+      303,
+      18,
+      150,
+      292,
+      312
+    ],
+    "durees_s": {
+      "recherche": 2.6,
+      "voisins": 0.6,
+      "reranking": 103.4,
+      "llm": 174.1,
+      "total": 280.7
+    }
+  },
+  {
+    "type": "nom propre",
+    "question": "Comment s'appelle le domestique de Phileas Fogg ?",
+    "attendu": "Passepartout (de son prénom Jean).",
+    "reponse": "D'après le passage [1], le nom du domestique est **Jean Passepartout**.\n\nLe texte précise : « Vous êtes Français et vous vous nommez John ? lui demanda Phileas Fogg. » et la réponse est : « --Jean, n'en déplaise à monsieur, répondit le nouveau venu, **Jean Passepartout**... »\n\nDe plus, dans le passage [2], il est indiqué que : « Cet homme est votre domestique ? ajouta le policeman en désignant **Passepartout**. »",
+    "sources": [
+      {
+        "citation": "[1]",
+        "chunk": 9,
+        "debut": "S'il dînait ou déjeunait, c'étaient les cuisines, le garde-manger,\r\nl'office, la poissonnerie, la laiterie du club, qui fournissaient à sa\r\ntable leurs succulen"
+      },
+      {
+        "citation": "[2]",
+        "chunk": 10,
+        "debut": "Phileas Fogg, carrément assis dans son fauteuil, les deux pieds\r\nrapprochés comme ceux d'un soldat à la parade, les mains appuyées sur\r\nles genoux, le corps dro"
+      },
+      {
+        "citation": "[3]",
+        "chunk": 111,
+        "debut": "Phileas Fogg comptait se rendre directement au\r\npaquebot de Hong-Kong, afin d'y installer confortablement Mrs. Aouda,\r\nqu'il ne voulait pas quitter, tant qu'ell"
+      },
+      {
+        "citation": "[4]",
+        "chunk": 45,
+        "debut": "Mais peut-être ne se présentera-t-il pas à mon\r\nbureau, s'il est ce que vous supposez. Un voleur n'aime pas à laisser\r\nderrière lui des traces de son passage, e"
+      },
+      {
+        "citation": "[5]",
+        "chunk": 110,
+        "debut": "Puis la nuit vint et, au milieu des hurlements des tigres, des ours, des\r\nloups qui fuyaient devant la locomotive, le train passa à toute vitesse,\r\net on n'aper"
+      }
+    ],
+    "chunks_recherche": [
+      79,
+      27,
+      45,
+      115,
+      207,
+      63,
+      135,
+      298,
+      111,
+      10,
+      195,
+      30,
+      146,
+      9,
+      309,
+      110,
+      257,
+      224,
+      312,
+      311
+    ],
+    "durees_s": {
+      "recherche": 1.1,
+      "voisins": 0.1,
+      "reranking": 128.0,
+      "llm": 132.1,
+      "total": 261.2
+    }
+  },
+  {
+    "type": "lieu",
+    "question": "Dans quelle rue de Londres habite Phileas Fogg ?",
+    "attendu": "Saville-row (au numéro 7).",
+    "reponse": "D'après le passage [1], Phileas Fogg quitte la maison pour se rendre au Reform-Club. Le passage [3] mentionne que Passepartout demeura seul dans la maison de Saville-row. Cependant, le texte ne précise pas la rue exacte où se trouve la maison de Phileas Fogg.\n\nIl est possible que la maison de Saville-row soit celle de Phileas Fogg, mais ce n'est pas confirmé dans les passages fournis.\n\nPas dans le livre.",
+    "sources": [
+      {
+        "citation": "[1]",
+        "chunk": 10,
+        "debut": "Phileas Fogg, carrément assis dans son fauteuil, les deux pieds\r\nrapprochés comme ceux d'un soldat à la parade, les mains appuyées sur\r\nles genoux, le corps dro"
+      },
+      {
+        "citation": "[2]",
+        "chunk": 206,
+        "debut": "Mr. Fogg\r\navait donc une journée entière à dépenser dans la capitale\r\ncalifornienne. Il fit venir une voiture pour Mrs. Aouda et pour lui.\r\nPassepartout monta s"
+      },
+      {
+        "citation": "[3]",
+        "chunk": 11,
+        "debut": "J'ai même dans\r\nmon dossier des incendies remarquables. Mais voilà cinq ans que j'ai\r\nquitté la France et que, voulant goûter de la vie de famille, je suis\r\nval"
+      },
+      {
+        "citation": "[4]",
+        "chunk": 294,
+        "debut": "Quoi qu'il en soit, Mr. Fogg avait soigneusement posé sa montre sur une\r\ntable et il en regardait les aiguilles marcher. Pas une parole ne\r\ns'échappait de ses l"
+      },
+      {
+        "citation": "[5]",
+        "chunk": 208,
+        "debut": "Sur le trottoir, il trouva son domestique, qui lui demanda\r\nsi, avant de prendre le chemin de fer du Pacifique, il ne serait pas\r\nprudent d'acheter quelques dou"
+      }
+    ],
+    "chunks_recherche": [
+      295,
+      206,
+      1,
+      199,
+      205,
+      10,
+      293,
+      60,
+      187,
+      30,
+      46,
+      290,
+      208,
+      196,
+      298,
+      179,
+      207,
+      11,
+      294,
+      305
+    ],
+    "durees_s": {
+      "recherche": 0.8,
+      "voisins": 0.1,
+      "reranking": 118.3,
+      "llm": 146.4,
+      "total": 265.6
+    }
+  },
+  {
+    "type": "sens",
+    "question": "Pourquoi Phileas Fogg gagne-t-il finalement son pari alors qu'il se croit en retard ?",
+    "attendu": "En voyageant vers l'est, il a gagné un jour sans s'en apercevoir : il est arrivé un jour plus tôt qu'il ne le croyait.",
+    "reponse": "Selon les passages fournis, Phileas Fogg gagne son pari en réalité parce qu'il a gagné **un jour** sur son itinéraire.\n\nVoici les détails expliqués dans le texte :\n\n1.  **L'erreur de jour :** Phileas Fogg croyait être au samedi soir, 21 décembre, alors qu'il n'était qu'au vendredi, 20 décembre. Il avait perdu ce jour car il avait fait le tour du monde en allant vers l'**est**.\n2.  **Le gain du jour :** En marchant vers l'est, il voyait le soleil passer quatre-vingts fois au méridien, ce qui lui permettait de gagner quatre minutes par jour. Or, les collègues restés à Londres ne voyaient le soleil passer que soixante-dix-neuf fois. Cela lui permettait de gagner un jour (vingt-quatre heures) en marchant vers l'est.\n3.  **Le résultat final :** Bien qu'il ait perdu ce jour, il avait gagné le jour suivant. Le texte précise : « Phileas Fogg avait donc gagné les vingt mille livres » (passage [1] et [2]).\n\nLe texte explique que, malgré ce gain, le résultat pécuniaire était médiocre car il avait dépensé environ dix-neuf mille livres en route. Il avait gagné son pari pour la lutte et l'honneur, et partagea les mille livres restants avec Passepartout et Fix.",
+    "sources": [
+      {
+        "citation": "[1]",
+        "chunk": 309,
+        "debut": "À la cinquantième, rien encore!\r\n\r\nÀ la cinquante-cinquième, on entendit comme un tonnerre au-dehors, des\r\napplaudissements, des hurrahs, et même des imprécatio"
+      },
+      {
+        "citation": "[2]",
+        "chunk": 311,
+        "debut": "Comment se croyait-il au samedi soir, 21\r\ndécembre, quand il débarqua à Londres, alors qu'il n'était qu'au\r\nvendredi, 20 décembre, soixante dix neuf jours seule"
+      },
+      {
+        "citation": "[3]",
+        "chunk": 305,
+        "debut": "Avait-il\r\nsuccombé? Avait-il renoncé à la lutte, ou continuait il sa marche\r\nsuivant l'itinéraire convenu? Et le samedi 21 décembre, à huit heures\r\nquarante-cin"
+      },
+      {
+        "citation": "[4]",
+        "chunk": 312,
+        "debut": "Et c'est ce que la fameuse montre de Passepartout--qui avait toujours\r\nconservé l'heure de Londres--eût constaté si, en même temps que les\r\nminutes et les heure"
+      },
+      {
+        "citation": "[5]",
+        "chunk": 295,
+        "debut": "On entendait la voix de Passepartout,\r\non entendait la voix de Fix.\r\n\r\nLe regard de Phileas Fogg brilla un instant.\r\n\r\nLa porte du poste s'ouvrit, et il vit Mrs"
+      }
+    ],
+    "chunks_recherche": [
+      312,
+      149,
+      25,
+      309,
+      69,
+      34,
+      105,
+      137,
+      254,
+      311,
+      50,
+      46,
+      295,
+      248,
+      277,
+      279,
+      76,
+      198,
+      23,
+      305
+    ],
+    "durees_s": {
+      "recherche": 0.9,
+      "voisins": 0.1,
+      "reranking": 122.5,
+      "llm": 206.1,
+      "total": 329.6
+    }
+  },
+  {
+    "type": "hors du livre",
+    "question": "Quel est le nom du chien de Phileas Fogg ?",
+    "attendu": "Pas dans le livre (Phileas Fogg n'a pas de chien).",
+    "reponse": "Pas dans le livre.",
+    "sources": [
+      {
+        "citation": "[1]",
+        "chunk": 78,
+        "debut": "Dans la hutte, il y avait un Indien, et dans\r\nl'enclos, un éléphant. Sur leur demande, l'Indien introduisit Mr. Fogg\r\net ses deux compagnons dans l'enclos.\r\n\r\nL"
+      },
+      {
+        "citation": "[2]",
+        "chunk": 79,
+        "debut": "Fogg demanda à l'Indien s'il voulait lui louer\r\nson éléphant, l'Indien refusa net.\r\n\r\nFogg insista et offrit de la bête un prix excessif, dix livres (250 F)\r\nl'"
+      },
+      {
+        "citation": "[3]",
+        "chunk": 276,
+        "debut": "Si donc Phileas Fogg fût parti\r\nla veille par le _China_, l'un des meilleurs marcheurs de la ligne Cunard,\r\nil serait arrivé à Liverpool, puis à Londres, dans l"
+      },
+      {
+        "citation": "[4]",
+        "chunk": 140,
+        "debut": "Le vent sauta de deux quarts dans le sud et redevint\r\nfavorable.\r\n\r\nPassepartout se rasséréna avec le temps. Les huniers et les basses\r\nvoiles purent être établ"
+      },
+      {
+        "citation": "[5]",
+        "chunk": 63,
+        "debut": "Voici, en somme, le tracé à grands points du «Great Indian peninsular\r\nrailway». En quittant l'île de Bombay, il traverse Salcette, saute sur\r\nle continent en f"
+      }
+    ],
+    "chunks_recherche": [
+      76,
+      303,
+      79,
+      140,
+      290,
+      63,
+      309,
+      104,
+      45,
+      88,
+      123,
+      1,
+      105,
+      276,
+      78,
+      178,
+      294,
+      255,
+      297,
+      207
+    ],
+    "durees_s": {
+      "recherche": 1.3,
+      "voisins": 0.2,
+      "reranking": 128.9,
+      "llm": 81.9,
+      "total": 212.3
+    }
+  }
+]
