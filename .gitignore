@@ -1,3 +1,9 @@
 .venv/
 donnees/
 __pycache__/
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+.DS_Store
+*.log
