@@ -82,3 +82,33 @@ Mémoire pendant l'indexation : embedding 792 Mio (contre 721 Mio au repos), le 
 
 Limite notée : l'en-tête et la licence Project Gutenberg (en anglais) sont indexés avec le roman, comme le
 prévoit le sujet ; ils peuvent remonter dans les recherches.
+
+## 16/12/2026 — Question (issue #3)
+
+Étapes 5 à 8 codées selon les docstrings. Contrôles unitaires sur la pile réelle :
+
+- `rechercher` : 20 numéros de chunks en 0,9 s (fusion RRF dense + BM25 côté Qdrant) ;
+- `ajouter_voisins` : 20 passages ; bords vérifiés : le chunk 0 donne [0, 1] (pas de -1), le dernier
+  (322) donne [321, 322] (Qdrant ignore l'identifiant 323 absent) ;
+- `reranker` trie par `relevance_score` décroissant et garde `N_FINAL` = 5 passages ;
+- `repondre` numérote les passages `[1]`…`[5]` avec le prompt système du sujet, `temperature` 0,2.
+
+Question du sujet : « Combien de jours Phileas Fogg a-t-il pour faire le tour du monde ? »
+
+| Étape | Durée |
+|---|---|
+| Recherche hybride | 0,7 s |
+| Voisins | < 0,1 s |
+| Reranking (20 passages d'environ 4 500 caractères) | 92,7 s |
+| LLM (5 passages, ~6 000 tokens de prompt) | 245,7 s |
+| **Total** | **5 min 39 s** |
+
+Réponse obtenue (extrait) :
+
+> Selon les passages fournis, Phileas Fogg a **quatre-vingts jours** pour faire le tour du monde.
+> Dans le passage [1], Phileas Fogg répond à Andrew Stuart : «--En quatre-vingts jours seulement...». […]
+
+Verdict : **juste et sourcée** : le passage [1] (le pari au Reform-Club) contient bien la citation.
+Limite : le petit LLM (2B) ajoute des justifications tirées de [3] et [4] qui sont approximatives (il
+déduit la durée de détails qui ne la prouvent pas). La bonne réponse vient du bon passage, mais toutes les
+citations ne sont pas aussi fiables ; voir l'évaluation (#4).

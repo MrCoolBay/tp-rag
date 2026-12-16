@@ -184,7 +184,17 @@ def rechercher(question: str) -> list[int]:
          )
       4. Renvoyer les numéros des chunks trouvés : [point.id for point in resultat.points]
     """
-    raise NotImplementedError("Étape 5 à coder")
+    vecteur_dense = embedding_dense([INSTRUCTION + question])[0]
+    q = next(iter(bm25.query_embed(question)))   # un seul vecteur : celui de la question
+    vecteur_bm25 = models.SparseVector(indices=q.indices.tolist(), values=q.values.tolist())
+    resultat = client.query_points(
+        collection_name=COLLECTION,
+        prefetch=[models.Prefetch(query=vecteur_dense, using="dense", limit=N_RECHERCHE),
+                  models.Prefetch(query=vecteur_bm25, using="bm25", limit=N_RECHERCHE)],
+        query=models.FusionQuery(fusion=models.Fusion.RRF),
+        limit=N_RECHERCHE,
+    )
+    return [point.id for point in resultat.points]
 
 
 def ajouter_voisins(numeros: list[int]) -> list[str]:
@@ -199,7 +209,12 @@ def ajouter_voisins(numeros: list[int]) -> list[str]:
       2. Les trier par point.id, puis les recoller : "\n".join(point.payload["texte"] ...)
     Renvoyer un passage par numéro, dans le même ordre : 20 passages.
     """
-    raise NotImplementedError("Étape 6 à coder")
+    passages = []
+    for n in numeros:
+        ids = [n - 1, n, n + 1] if n > 0 else [n, n + 1]
+        points = client.retrieve(collection_name=COLLECTION, ids=ids)   # n + 1 absent après le dernier chunk
+        passages.append("\n".join(point.payload["texte"] for point in sorted(points, key=lambda p: p.id)))
+    return passages
 
 
 def reranker(question: str, passages: list[str]) -> list[str]:
@@ -215,7 +230,10 @@ def reranker(question: str, passages: list[str]) -> list[str]:
       3. Trier du plus haut score au plus bas, et renvoyer les N_FINAL meilleurs passages
          (passages[resultat["index"]]).
     """
-    raise NotImplementedError("Étape 7 à coder")
+    reponse = requests.post(RERANK_URL, json={"query": question, "documents": passages}, timeout=1800)
+    reponse.raise_for_status()
+    resultats = sorted(reponse.json()["results"], key=lambda r: r["relevance_score"], reverse=True)
+    return [passages[r["index"]] for r in resultats[:N_FINAL]]
 
 
 def repondre(question: str, passages: list[str]) -> str:
@@ -237,7 +255,17 @@ def repondre(question: str, passages: list[str]) -> str:
          })
       3. Renvoyer reponse.json()["choices"][0]["message"]["content"]
     """
-    raise NotImplementedError("Étape 8 à coder")
+    passages_numerotes = "\n\n".join(f"[{i}] {passage}" for i, passage in enumerate(passages, start=1))
+    reponse = requests.post(LLM_URL, timeout=1800, json={
+        "messages": [
+            {"role": "system", "content": "Réponds uniquement à partir des passages fournis, "
+             "cite leurs numéros [1], [2]... Si la réponse n'y est pas, dis : Pas dans le livre."},
+            {"role": "user", "content": f"Passages :\n{passages_numerotes}\n\nQuestion : {question}"},
+        ],
+        "temperature": 0.2,
+    })
+    reponse.raise_for_status()
+    return reponse.json()["choices"][0]["message"]["content"]
 
 
 # =============================================================================================
