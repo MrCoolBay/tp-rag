@@ -1,0 +1,20 @@
+# Réglages pour une machine modeste (Mac 8 Go, Docker Desktop limité à 4 Go).
+# Docker Compose lit ce fichier automatiquement après docker-compose.yml : il ne remplace que les
+# lignes « command » ci-dessous, le fichier du prof reste intact. Pour revenir aux réglages
+# d'origine : docker compose -f docker-compose.yml up
+#
+# Pourquoi ces chiffres (détail et mesures dans docs/journal.md) :
+#   -np 1        une seule requête à la fois (un seul utilisateur) : un seul jeu de tampons
+#   -c / -ub     contexte et micro-batch dimensionnés sur le TP : un chunk fait au plus ~600 tokens,
+#                un passage (3 chunks + la question) ~1 700 tokens, le prompt du LLM ~8 000 tokens
+#   -cram 0      pas de cache de prompts en RAM (8 Go par défaut côté llama.cpp)
+#   --no-mmproj  Qwen3.5 sait lire des images : on ne charge pas cette partie, inutile ici
+services:
+  embedding:
+    command: -hf ${EMBEDDING} --embedding --pooling last -np 1 -c 2048 -b 2048 -ub 2048 --host 0.0.0.0 --port 8101
+
+  reranker:
+    command: -hf ${RERANKER} --reranking --pooling rank --embedding -np 1 -c 4096 -b 4096 -ub 4096 --host 0.0.0.0 --port 8102
+
+  llm:
+    command: -hf ${LLM} --no-mmproj -np 1 -c 12288 -cram 0 --reasoning off --host 0.0.0.0 --port 8103
